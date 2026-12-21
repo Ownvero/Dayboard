@@ -1,0 +1,17 @@
+# Creates paid services. Render shows the price before you approve it.
+services:
+  - type: web
+    name: dayboard
+    runtime: docker
+    plan: starter
+    healthCheckPath: /health
+    envVars:
+      - { key: DATABASE_URL, fromDatabase: { name: dayboard-db, property: connectionString } }
+      - { key: SETUP_CODE, generateValue: true }
+      - { key: APP_SECRET, generateValue: true }
+      - { key: ANTHROPIC_API_KEY, sync: false }
+      - { key: GOOGLE_CLIENT_ID, sync: false }
+      - { key: GOOGLE_CLIENT_SECRET, sync: false }
+databases:
+  - name: dayboard-db
+    plan: basic-256mb

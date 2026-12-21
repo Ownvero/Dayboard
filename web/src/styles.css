@@ -1,0 +1,100 @@
+/* Layered so Astryx component styles win over these resets. */
+@layer reset {
+  p, ul { margin: 0; padding: 0 } ul { list-style: none }
+  button, a, input, select, textarea { font: inherit; color: inherit }
+}
+:root {
+  color-scheme: light dark;
+  --line: light-dark(rgb(27 28 28 / .1), rgb(236 236 234 / .1));
+  --play: light-dark(#C73A17, #FF7350);
+  --content: light-dark(#C5DFE7, #27525F); --content-dot: light-dark(#3C8399, #7FB2C4);
+  --client: light-dark(#F1DCAE, #63491A); --client-dot: light-dark(#A87413, #E0B45C);
+  --meeting: light-dark(#DCD5EB, #4A4160); --meeting-dot: light-dark(#77629F, #B3A3D3);
+  --gym: light-dark(#CDE2CA, #33532F); --gym-dot: light-dark(#4D8448, #8DB88A);
+  --admin: light-dark(#DDDEDC, #434645); --admin-dot: light-dark(#6D716F, #A6A8A6);
+  --personal: light-dark(#F0D3CF, #643B36); --personal-dot: light-dark(#AF5B50, #DD9A91);
+  --ease: cubic-bezier(.2, .7, .3, 1);
+}
+[data-area=content] { --fill: var(--content); --dot: var(--content-dot) } [data-area=client] { --fill: var(--client); --dot: var(--client-dot) }
+[data-area=meeting] { --fill: var(--meeting); --dot: var(--meeting-dot) } [data-area=gym] { --fill: var(--gym); --dot: var(--gym-dot) }
+[data-area=admin] { --fill: var(--admin); --dot: var(--admin-dot) } [data-area=personal] { --fill: var(--personal); --dot: var(--personal-dot) }
+html, body, #root { height: 100%; margin: 0 }
+body { background: light-dark(#F4F4F2, #161717); -webkit-tap-highlight-color: transparent }
+.shell, .gate { color: var(--color-text-primary); background: var(--color-background-body); font-family: var(--font-family-body, system-ui, sans-serif); font-size: 14px; line-height: 20px; font-variant-numeric: tabular-nums }
+.shell button, .shell a { -webkit-user-select: none; user-select: none }
+.shell { display: grid; grid-template-columns: 208px minmax(0, 1fr); height: 100dvh }
+.shell main h1, .gate h1 { font-size: 24px; line-height: 32px; font-weight: 500; margin: 0; letter-spacing: -.01em }
+.shell main h2 { font-size: 14px; line-height: 20px; font-weight: 500; margin: 0 0 8px; display: flex; align-items: center; gap: 8px }
+strong { font-weight: 500 }
+.muted { color: var(--color-text-secondary) } .error, .over { color: var(--play) }
+.shell :is(button, a, input, select, textarea, summary, .timeline):focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px }
+
+nav { display: flex; flex-direction: column; gap: 4px; padding: 24px 12px; border-right: 1px solid var(--line) }
+.brand { font-size: 16px; font-weight: 500; padding: 0 12px 20px }
+nav a { display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 12px; border-radius: 8px; text-decoration: none; color: var(--color-text-secondary); transition: background-color .12s var(--ease) }
+nav a:hover { background: var(--line) } nav a[aria-current] { background: var(--color-background-surface); color: var(--color-text-primary); box-shadow: 0 0 0 1px var(--line) }
+.shell > main { min-width: 0; min-height: 0; overflow: auto; padding: 24px 28px }
+.page-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; min-height: 52px } .head-actions { display: flex; gap: 4px; align-items: center }
+.banner { background: var(--personal); padding: 8px 12px; border-radius: 8px; margin-bottom: 16px }
+
+.today { display: grid; grid-template-columns: minmax(0, 1fr) 372px; grid-template-rows: auto auto minmax(0, 1fr); gap: 16px 28px; height: 100%; max-width: 1440px }
+.today > .page-head, .today > .command { grid-column: 1 / -1 } .today > .timeline { grid-column: 1; grid-row: 3 } .lists { grid-column: 2; grid-row: 3; overflow: auto; display: flex; flex-direction: column; gap: 24px; padding: 2px }
+.week { display: flex; flex-direction: column; gap: 12px; height: 100% } .week .timeline { flex: 1; min-height: 0 }
+
+.command form { display: flex; align-items: center; gap: 8px; padding: 8px; background: var(--color-background-surface); border-radius: 12px; box-shadow: 0 0 0 1px var(--line) }
+.command form:focus-within { box-shadow: 0 0 0 2px var(--color-accent) }
+.shell .command-input { flex: 1; min-width: 0; height: 36px; border: 0; background: none; padding: 0 8px; font-size: 16px; outline: none } .command-input::placeholder { color: var(--color-text-secondary) }
+.icon-btn { display: grid; place-items: center; width: 36px; height: 36px; flex: none; border: 0; border-radius: 8px; background: none; color: var(--color-text-secondary); cursor: pointer; transition: background-color .12s var(--ease) }
+.icon-btn:hover { background: var(--line) } .icon-btn[aria-pressed=true] { background: var(--play); color: light-dark(#fff, #1B1C1C) }
+.chat { position: relative; max-height: 280px; overflow: auto; display: flex; flex-direction: column; gap: 12px; padding: 4px 44px 16px 12px } .chat .icon-btn { position: absolute; right: 0; top: 0 }
+.chat p { white-space: pre-wrap; overflow-wrap: anywhere; max-width: 68ch } .chat [data-role=user] { color: var(--color-text-secondary) } .chat li::before { content: "✓ " } .chat li { color: var(--color-text-secondary) }
+
+.timeline { overflow: auto; background: var(--color-background-surface); border-radius: 12px; box-shadow: 0 0 0 1px var(--line); overscroll-behavior: contain }
+.tl-head { position: sticky; top: 0; z-index: 5; display: grid; grid-template-columns: 56px repeat(var(--cols), minmax(0, 1fr)); background: var(--color-background-surface); border-bottom: 1px solid var(--line) }
+.tl-day { padding: 8px 4px; text-align: center; color: var(--color-text-secondary); min-width: 0 } .tl-day b { font-weight: 500; color: var(--color-text-primary) } .tl-day.is-today b { color: var(--play) }
+.tl-day small { display: block; background: var(--meeting); color: var(--color-text-primary); border-radius: 4px; padding: 0 6px; margin-top: 4px; font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.tl-body { position: relative; margin: 12px 0 } .tl-hours span { position: absolute; width: 44px; text-align: right; font-size: 12px; line-height: 16px; margin-top: -8px; color: var(--color-text-secondary) }
+.tl-grid { position: absolute; inset: 0 8px 0 56px; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); background: repeating-linear-gradient(to bottom, var(--line) 0 1px, transparent 1px var(--hour)) }
+.tl-col { position: relative } .tl-col + .tl-col { border-left: 1px solid var(--line) }
+.clip { position: absolute; display: flex; gap: 6px; padding: 3px 6px; box-sizing: border-box; overflow: hidden; border-radius: 6px; background: var(--fill); text-decoration: none; color: var(--color-text-primary) }
+.clip[data-google] { background: repeating-linear-gradient(135deg, var(--fill) 0 8px, color-mix(in srgb, var(--fill) 82%, var(--color-background-surface)) 8px 16px) }
+.clip[data-drag] { z-index: 4; box-shadow: 0 4px 12px rgb(0 0 0 / .2) } .clip[data-status=done], .clip[data-status=missed] { background: color-mix(in srgb, var(--fill) 45%, var(--color-background-surface)) }
+[data-status=done] :is(strong) { text-decoration: line-through; text-decoration-thickness: 1px } [data-status=missed] strong { color: var(--color-text-secondary) }
+.clip-text { flex: 1; min-width: 0; min-height: 100%; display: flex; flex-direction: column; border: 0; background: none; padding: 0; text-align: left; font-size: 13px; line-height: 16px; cursor: pointer }
+.clip-text strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: none } .clip-text > span { font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: none }
+.tick { display: grid; place-items: center; width: 16px; height: 16px; flex: none; padding: 0; border-radius: 4px; border: 1.5px solid var(--dot); background: none; cursor: pointer; color: transparent; position: relative } .tick::after { content: ""; position: absolute; inset: -6px }
+.tick[aria-pressed=true] { background: var(--dot); color: light-dark(#fff, #1B1C1C) } span.tick { opacity: .4 }
+.playhead { position: absolute; left: 0; right: 0; height: 2px; margin-top: -1px; background: var(--play); z-index: 3; pointer-events: none } .playhead span { position: absolute; right: 0; bottom: 2px; background: var(--play); color: light-dark(#fff, #1B1C1C); font-size: 11px; line-height: 16px; padding: 0 5px; border-radius: 4px 4px 0 0 }
+
+.rows { background: var(--color-background-surface); border-radius: 12px; box-shadow: 0 0 0 1px var(--line); overflow: hidden }
+.row { display: flex; align-items: center; gap: 12px; padding: 0 12px; min-height: 52px } .row + .row { border-top: 1px solid var(--line) }
+.row-text { flex: 1; min-width: 0; padding: 6px 0; border: 0; background: none; text-align: left; display: flex; flex-direction: column; cursor: pointer } .row-text strong { overflow-wrap: anywhere } .row-text span { color: var(--color-text-secondary); font-size: 12px; line-height: 16px }
+.habits li { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; padding: 8px 0 } .habit-name { display: flex; flex-direction: column; flex: 1; min-width: 130px } .habit-name span { color: var(--color-text-secondary); font-size: 12px; line-height: 16px }
+.habit-days { display: flex; gap: 4px } .habit-days button { width: 28px; height: 28px; display: grid; place-items: center; padding: 0; border: 1px solid var(--line); border-radius: 6px; background: var(--color-background-surface); font-size: 12px; color: var(--color-text-secondary); cursor: pointer }
+.habit-days button[data-today] { border-color: var(--color-text-secondary); color: var(--color-text-primary) } .habit-days button:disabled { opacity: .45; cursor: default } .habit-days button[aria-pressed=true] { background: var(--gym-dot); border-color: transparent; color: light-dark(#fff, #1B1C1C) }
+
+.page { max-width: 820px; display: flex; flex-direction: column; gap: 16px; align-items: stretch } .page > button { align-self: flex-start }
+.panel { background: var(--color-background-surface); border-radius: 12px; box-shadow: 0 0 0 1px var(--line); padding: 20px 24px } .panel > .muted, .panel > .error { margin-bottom: 12px } .panel > :last-child { margin-bottom: 0 }
+.inline-form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; margin-top: 16px } .inline-form > * { flex: 1 1 140px } .inline-form > button { flex: 0 0 auto }
+.figure { font-size: 40px; line-height: 48px; font-weight: 500; letter-spacing: -.02em; display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 12px } .figure span { font-size: 14px; line-height: 20px; font-weight: 400; letter-spacing: 0; color: var(--color-text-secondary) }
+.chart { display: grid; grid-template-columns: repeat(14, 1fr); gap: 6px; margin: 16px 0 8px } .chart i { display: flex; height: 56px } .chart .up { align-items: flex-end; border-bottom: 1px solid var(--color-text-secondary) } .chart b { width: 100%; background: var(--gym-dot); border-radius: 3px 3px 0 0 } .chart .down { height: 36px } .chart .down b { background: var(--personal-dot); border-radius: 0 0 3px 3px } .chart span { display: block; text-align: center; font-size: 12px; color: var(--color-text-secondary) }
+.key { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 12px; color: var(--color-text-secondary) } .key span::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 6px; background: var(--dot) } .key [data-k=done] { --dot: var(--gym-dot) } .key [data-k=missed] { --dot: var(--personal-dot) }
+.bars li { display: grid; grid-template-columns: 96px 1fr 64px; align-items: center; gap: 12px; height: 32px } .bars i { height: 8px; border-radius: 4px; background: var(--line); overflow: hidden } .bars b { display: block; height: 100%; background: var(--dot) } .bars span:last-child { text-align: right }
+.plain li { display: flex; align-items: center; gap: 12px; min-height: 40px } .plain li + li { border-top: 1px solid var(--line) } .plain strong { flex: 1 } .plain span { color: var(--color-text-secondary) }
+.loose summary { cursor: pointer; padding: 4px 0; color: var(--color-text-secondary) } .loose .rows { max-height: 200px; overflow: auto }
+
+.form { display: flex; flex-direction: column; gap: 16px; padding-top: 12px } .form label:not([class]), .pair label, .inline-form label:not([class]) { display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: var(--color-text-secondary); min-width: 0 } .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px }
+select, input[type=date], input[type=time], textarea { box-sizing: border-box; width: 100%; min-width: 0; min-height: 32px; padding: 5px 10px; font-weight: 400; border: 1px solid light-dark(#8A8C8B, #6F7271); border-radius: 8px; background: var(--color-background-surface); color: var(--color-text-primary) } textarea { resize: vertical } :disabled { opacity: .5 }
+.actions { display: flex; flex-wrap: wrap; gap: 8px }
+.gate { min-height: 100dvh; display: grid; place-items: center; padding: 24px; box-sizing: border-box } .gate .form { width: min(360px, 100%) }
+.toast-area { position: fixed; left: 0; right: 0; bottom: 24px; display: grid; place-items: center; pointer-events: none; z-index: 20; padding: 0 16px } .toast { pointer-events: auto; display: flex; gap: 16px; padding: 10px 16px; border-radius: 10px; background: light-dark(#1F2121, #ECECEA); color: light-dark(#fff, #1B1C1C) } .toast button { border: 0; background: none; padding: 0; text-decoration: underline; cursor: pointer }
+
+.day-strip { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px } .day-strip button { display: flex; flex-direction: column; align-items: center; padding: 6px 0; border: 0; border-radius: 8px; background: none } .day-strip span { font-size: 12px; color: var(--color-text-secondary) } .day-strip b { font-weight: 500 } .day-strip [data-today] b { color: var(--play) } .day-strip [aria-pressed=true] { background: var(--color-background-surface); box-shadow: 0 0 0 1px var(--color-text-secondary) }
+@media (max-width: 1080px) { .today { grid-template-columns: minmax(0, 1fr) 300px; column-gap: 20px } }
+@media (max-width: 760px) {
+  .shell { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto } .shell > main { padding: calc(16px + env(safe-area-inset-top)) 16px 24px }
+  nav { grid-row: 2; flex-direction: row; justify-content: space-around; padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); border: 0; border-top: 1px solid var(--line); background: var(--color-background-surface) } .brand { display: none } nav a { flex-direction: column; gap: 2px; height: 44px; padding: 2px 8px; font-size: 11px; line-height: 16px; justify-content: center } nav a[aria-current] { box-shadow: none; background: none; color: var(--play) }
+  .today { display: flex; flex-direction: column; height: auto } .today .timeline { height: 60dvh; flex: none; overscroll-behavior: auto } .lists { overflow: visible } .toast-area { bottom: calc(76px + env(safe-area-inset-bottom)) }
+  .habit-days button { width: 32px; height: 32px } .panel { padding: 16px } select, input[type=date], input[type=time], textarea { font-size: 16px; min-height: 44px } .icon-btn { width: 40px; height: 40px }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important } }
