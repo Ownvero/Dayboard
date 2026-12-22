@@ -1,4 +1,4 @@
-# Dayboard
+# Ownvero Planner
 
 One screen for your day: recording, editing, client work, meetings, gym, and whether you did what you planned. For one person. It installs on a phone and a laptop from the same address.
 
@@ -48,7 +48,7 @@ If you forget the password, delete the `password` row from the `settings` table 
 3. Create an OAuth client of type **Web application** with the redirect address `https://YOUR-ADDRESS/api/google/callback` (or `http://localhost:4870/api/google/callback`).
 4. Set `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` and `APP_SECRET`, restart, then connect it in Settings.
 
-While the Google app is in testing mode, Google signs it out about once a week. Dayboard tells you when that happens. Moving the app to production in Google Cloud stops it.
+While the Google app is in testing mode, Google signs it out about once a week. Ownvero Planner tells you when that happens. Moving the app to production in Google Cloud stops it.
 
 ## Privacy
 

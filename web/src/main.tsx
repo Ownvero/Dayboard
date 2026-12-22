@@ -34,7 +34,8 @@ function Gate({ state, onDone }: { state: AppState; onDone(): void }) {
   };
   return (
     <main className="gate"><form className="form" onSubmit={(e) => { e.preventDefault(); void submit(); }}>
-      <h1>{state.setup ? 'Dayboard' : 'Set up your planner'}</h1>
+      <img src="/icon.svg" width={44} height={44} alt="" />
+      <h1>{state.setup ? 'Ownvero Planner' : 'Set up your planner'}</h1>
       {!state.setup && <p className="muted">Choose a password only you use. There is one owner and no reset by email.</p>}
       {state.needsCode && <TextInput label="Setup code" description="The SETUP_CODE value from your server" value={code} onChange={setCode} autoComplete="off" />}
       <TextInput label="Password" type="password" value={password} onChange={setPassword} autoComplete={state.setup ? 'current-password' : 'new-password'} description={state.setup ? undefined : 'At least 10 characters'} />
@@ -124,7 +125,7 @@ function App() {
 
   return (
     <div className="shell">
-      <nav aria-label="Main"><span className="brand">Dayboard</span>
+      <nav aria-label="Main"><span className="brand"><img src="/icon.svg" width={24} height={24} alt="" />Ownvero Planner</span>
         {VIEWS.map(([v, label, Icon]) => <a key={v} href={`#${v}`} aria-current={view === v ? 'page' : undefined} onClick={() => { if (v === 'week' && !weekStart) setWeekStart(monday(today)); }}><Icon size={18} strokeWidth={1.5} /><span>{label}</span></a>)}
       </nav>
       <main>

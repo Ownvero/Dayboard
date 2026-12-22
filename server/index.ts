@@ -25,5 +25,5 @@ const app = await buildApp({
   setupCode: env.SETUP_CODE ?? null, secure: prod, webDir: resolve('dist'),
 });
 await app.listen({ port, host: prod ? '0.0.0.0' : '127.0.0.1' });
-console.log(`Dayboard is running at ${base}`);
+console.log(`Ownvero Planner is running at ${base}`);
 for (const s of ['SIGINT', 'SIGTERM'] as const) process.once(s, async () => { await app.close(); await planner.db.close(); process.exit(0); });
