@@ -1,8 +1,8 @@
 import { defineTheme } from '@astryxdesign/core/theme';
 import { neutralTheme } from '@astryxdesign/theme-neutral';
 
-export const dayboardTheme = defineTheme({
-  name: 'dayboard',
+export const ownveroPlannerTheme = defineTheme({
+  name: 'ownvero-planner',
   extends: neutralTheme,
   tokens: {
     '--color-background-body': ['#F4F4F2', '#161717'],

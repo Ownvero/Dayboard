@@ -6,8 +6,8 @@
  * Core: @astryxdesign/core@0.7.32
  */
 
-/// <reference path="./dayboard.variants.d.ts" />
+/// <reference path="./ownvero-planner.variants.d.ts" />
 import type { DefinedTheme } from '@astryxdesign/core/theme';
 import type { IconRegistry } from '@astryxdesign/core/Icon';
 export declare const themeIcons: IconRegistry;
-export declare const dayboardTheme: DefinedTheme;
+export declare const ownveroPlannerTheme: DefinedTheme;
