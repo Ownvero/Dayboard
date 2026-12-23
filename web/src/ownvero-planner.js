@@ -9,14 +9,14 @@
 import { neutralTheme } from '@astryxdesign/theme-neutral';
 const themeIcons = neutralTheme["icons"];
 /**
- * dayboard theme — built by `astryx theme build`
+ * ownvero-planner theme — built by `astryx theme build`
  * Import the CSS file alongside this module:
  *
- *   import { dayboardTheme } from './dayboard';
- *   import './dayboard.css';
+ *   import { ownveroPlannerTheme } from './ownvero-planner';
+ *   import './ownvero-planner.css';
  */
-export const dayboardTheme = {
-  name: 'dayboard',
+export const ownveroPlannerTheme = {
+  name: 'ownvero-planner',
   __built: true,
   tokens: {
     "--font-size-4xs": "0.375rem",
@@ -283,7 +283,7 @@ export const dayboardTheme = {
   __localTokenOwners: {
     "--astryx-theme-neutral-color-status-fill-accent": "neutral"
   },
-  __localTokenLineage: ["neutral","dayboard"],
+  __localTokenLineage: ["neutral","ownvero-planner"],
   components: {
     "heading": {
       "level:1": {

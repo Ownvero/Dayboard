@@ -1,7 +1,7 @@
 import '@astryxdesign/theme-neutral/fonts.css';
 import '@astryxdesign/core/reset.css';
 import '@astryxdesign/core/astryx.css';
-import './dayboard.css';
+import './ownvero-planner.css';
 import './styles.css';
 import { Button } from '@astryxdesign/core/Button';
 import { TextInput } from '@astryxdesign/core/TextInput';
@@ -15,7 +15,7 @@ import { CommandBar } from './CommandBar.tsx';
 import { ItemDialog, type Draft } from './ItemDialog.tsx';
 import { api, clock, dayName, length, message, monday, nowMinutes, week } from './lib.ts';
 import { Settings } from './Settings.tsx';
-import { dayboardTheme } from './dayboard.js';
+import { ownveroPlannerTheme } from './ownvero-planner.js';
 import { Timeline } from './Timeline.tsx';
 import { HabitRows, Track } from './Track.tsx';
 
@@ -164,4 +164,4 @@ function App() {
 }
 
 if (import.meta.env.PROD && 'serviceWorker' in navigator) void navigator.serviceWorker.register('/sw.js');
-createRoot(document.getElementById('root')!).render(<StrictMode><Theme theme={dayboardTheme}><App /></Theme></StrictMode>);
+createRoot(document.getElementById('root')!).render(<StrictMode><Theme theme={ownveroPlannerTheme}><App /></Theme></StrictMode>);
